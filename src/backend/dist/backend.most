@@ -1,0 +1,62 @@
+// Version: 1.0.0
+type ClusterId__264924464 = Nat;
+type Cluster__542491059 =
+  {
+    clusterId : ClusterId__264924464;
+    clusterName : Text;
+    similarityScore : Float;
+    testCases : [TestCaseId__250304566]
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ReportId__327116113 = Nat;
+type Report__679519104 =
+  {
+    analysisDate : Timestamp__301639476;
+    coverageScore : Float;
+    id : ReportId__327116113;
+    optimizedTests : Nat;
+    redundantTests : Nat;
+    timeSaved : Float;
+    totalTests : Nat
+  };
+type Settings__18786766 =
+  {coverageThreshold : Float; sensitivityLevel : Float; timeBudget : Float};
+type TestCaseId__250304566 = Nat;
+type TestCasePriority__25899857 = {#high; #low; #medium};
+type TestCaseStatus__910866914 = {#active; #optimized; #pending; #redundant};
+type TestCase__81491168 =
+  {
+    category : Text;
+    description : Text;
+    id : TestCaseId__250304566;
+    lastUpdated : Timestamp__301639476;
+    name : Text;
+    priority : TestCasePriority__25899857;
+    status : TestCaseStatus__910866914
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable clusters :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Cluster__542491059]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextClusterId : {var value : Nat};
+  stable var nextReportId : {var value : Nat};
+  stable var nextTestCaseId : {var value : Nat};
+  stable reports :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Report__679519104]];
+      var elementIndex : Nat__490723111
+    };
+  stable var settings : {var value : Settings__18786766};
+  stable testCases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TestCase__81491168]];
+      var elementIndex : Nat__490723111
+    }
+};

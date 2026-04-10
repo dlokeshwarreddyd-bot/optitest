@@ -1,0 +1,78 @@
+type Timestamp = int;
+type TestCaseStatus = 
+ variant {
+   active;
+   optimized;
+   pending;
+   redundant;
+ };
+type TestCasePriority = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type TestCaseInput = 
+ record {
+   category: text;
+   description: text;
+   name: text;
+   priority: TestCasePriority;
+ };
+type TestCaseId = nat;
+type TestCase = 
+ record {
+   category: text;
+   description: text;
+   id: TestCaseId;
+   lastUpdated: Timestamp;
+   name: text;
+   priority: TestCasePriority;
+   status: TestCaseStatus;
+ };
+type Settings = 
+ record {
+   coverageThreshold: float64;
+   sensitivityLevel: float64;
+   timeBudget: float64;
+ };
+type ReportId = nat;
+type Report = 
+ record {
+   analysisDate: Timestamp;
+   coverageScore: float64;
+   id: ReportId;
+   optimizedTests: nat;
+   redundantTests: nat;
+   timeSaved: float64;
+   totalTests: nat;
+ };
+type DashboardMetrics = 
+ record {
+   activeTests: nat;
+   coverageScore: float64;
+   lastAnalysisDate: opt Timestamp;
+   optimizedTests: nat;
+   redundancyPercentage: float64;
+   timeSaved: float64;
+   totalTestCases: nat;
+ };
+type ClusterId = nat;
+type Cluster = 
+ record {
+   clusterId: ClusterId;
+   clusterName: text;
+   similarityScore: float64;
+   testCases: vec TestCaseId;
+ };
+service : {
+  getClusters: () -> (vec Cluster) query;
+  getDashboardMetrics: () -> (DashboardMetrics) query;
+  getReports: () -> (vec Report) query;
+  getSettings: () -> (Settings) query;
+  getTestCases: () -> (vec TestCase) query;
+  runAnalysis: () -> (Report);
+  runOptimization: () -> (vec Cluster);
+  updateSettings: (newSettings: Settings) -> (Settings);
+  uploadTestCases: (inputs: vec TestCaseInput) -> (nat);
+}

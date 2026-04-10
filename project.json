@@ -1,0 +1,24 @@
+{
+  "overview": "OptiTest is an AI-powered software testing dashboard that helps teams analyze, cluster, and optimize test cases using AI and NLP. It provides interactive metrics, charts, and intelligent suggestions to reduce redundancy and improve test coverage.",
+  "features": [
+    "Dashboard with KPI metrics (total tests, redundancy %, time saved, coverage)",
+    "Interactive charts: bar, pie, and line graphs for analytics",
+    "Test case management with CSV/Excel file upload and drag-drop",
+    "AI optimization panel with clustering visualization and similarity scores",
+    "Recommended execution order and redundancy reduction metrics",
+    "Sidebar navigation: Dashboard, Test Cases, Reports, Optimization, Settings",
+    "Fully functional buttons with loading states, toasts, and feedback",
+    "Micro-interactions, smooth transitions, and responsive desktop-first design"
+  ],
+  "category": "productivity",
+  "tags": [
+    "dashboard",
+    "ai",
+    "testing",
+    "analytics",
+    "optimization",
+    "nlp",
+    "data-visualization"
+  ],
+  "last_updated": "2026-04-10T18:14:54.380Z"
+}
